@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Deserts</title>
+  <!-- Google Fonts: Lexend for high readability across ages & devices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lexend', 'sans-serif'],
+          },
+          colors: {
+            desert: {
+              50: '#fdf8f0',
+              100: '#faeed9',
+              200: '#f4d9b0',
+              300: '#ecbe7d',
+              400: '#e29b48',
+              500: '#d97f26',
+              600: '#c2641c',
+              700: '#a14b19',
+              800: '#833c1b',
+              900: '#6b3319',
+              950: '#3b180b',
+            },
+            cactus: {
+              500: '#2e8b57',
+              600: '#236e44',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Typography & Theme Variables */
+    :root {
+      --bg-page: #fdf8f0;
+      --bg-card: #ffffff;
+      --bg-subcard: #faeed9;
+      --text-main: #291d14;
+      --text-muted: #5c4636;
+      --border-subtle: #e6cfa8;
+    }
+
+    html.dark {
+      --bg-page: #18130e;
+      --bg-card: #241c15;
+      --bg-subcard: #30251c;
+      --text-main: #f8efe4;
+      --text-muted: #cbb69e;
+      --border-subtle: #4a392a;
+    }
+
+    body {
+      font-family: 'Lexend', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .theme-subcard {
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* MANDATORY: Shiny Blue Border for Name, Date, and all Answer Boxes */
+    .shiny-blue-box {
+      border: 2.5px solid #00a8ff !important;
+      box-shadow: 0 0 10px rgba(0, 168, 255, 0.55), inset 0 0 4px rgba(0, 168, 255, 0.2) !important;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .shiny-blue-box:focus {
+      outline: none;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.85), inset 0 0 6px rgba(56, 189, 248, 0.3) !important;
+    }
+
+    /* Correct & Incorrect Locked States */
+    .answer-correct {
+      border: 2.5px solid #16a34a !important;
+      background-color: rgba(22, 163, 74, 0.14) !important;
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.45) !important;
+    }
+
+    .answer-incorrect {
+      border: 2.5px solid #dc2626 !important;
+      background-color: rgba(220, 38, 38, 0.14) !important;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.45) !important;
+    }
+
+    /* Media Fitting Guarantees */
+    .media-fit-contain {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 0.85rem;
+    }
+
+    .media-full-width {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 0.85rem;
+    }
+
+    /* Custom Scrollbar for Section Pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Drag & Drop Tile Styling */
+    .word-tile {
+      user-select: none;
+      touch-action: manipulation;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .word-tile:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    /* Puzzle Slot & Piece Styling */
+    .puzzle-slot {
+      aspect-ratio: 4 / 3;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .puzzle-slot.drag-over {
+      border-color: #00a8ff !important;
+      background-color: rgba(0, 168, 255, 0.2) !important;
+    }
+
+    /* Dark mode date picker icon visibility */
+    html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    /* Print Styles: Start cleanly at the very top of the page */
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print, header, nav, #section-nav-pills, .nav-footer-btns, #quick-submit-bar {
+        display: none !important;
+      }
+      main {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+        max-width: 100% !important;
+      }
+      .worksheet-section {
+        display: none !important;
+      }
+      #section-results {
+        display: block !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .theme-card, .theme-subcard {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header with Title, Mode Toggle & Progress Bar -->
+  <header class="sticky top-0 z-40 theme-card shadow-md border-b-2 border-desert-400/50">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Title & Desert Emblem -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-desert-400 to-desert-600 flex items-center justify-center text-white shadow-md shrink-0" aria-hidden="true">
+            <!-- Sun & Cactus SVG Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="6" r="3" fill="currentColor" opacity="0.85"/>
+              <path d="M12 21V11M12 15H9a2 2 0 0 1-2-2v-1M12 13h3a2 2 0 0 0 2-2v-1M5 21h14" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-desert-700 dark:text-desert-300 leading-tight">
+              Mr. Rocha’s English Class: Deserts
+            </h1>
+            <p class="text-xs text-desert-600 dark:text-desert-400 hidden sm:block">
+              Interactive ESL &amp; Science Exploration Worksheet
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Quick Submit & Light/Dark Toggle -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="submitWorksheet()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Submit</span>
+          </button>
+
+          <button id="theme-toggle-btn" type="button" onclick="toggleDarkMode()" aria-label="Toggle Light and Dark Mode" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-subcard hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <span id="theme-icon-sun" class="hidden text-amber-400">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            </span>
+            <span id="theme-icon-moon" class="text-desert-700">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+            </span>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5">
+        <div class="flex justify-between items-center text-xs font-semibold mb-1">
+          <span id="progress-status-text" class="text-desert-700 dark:text-desert-300">Progress: 0 of 9 Activities Checked</span>
+          <span id="progress-percent-text" class="text-desert-600 dark:text-desert-400">0%</span>
+        </div>
+        <div class="w-full h-3 bg-desert-200 dark:bg-desert-900 rounded-full overflow-hidden p-0.5">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-desert-500 via-amber-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Quick Section Jump Pills -->
+      <div id="section-nav-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-0.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Toast / Message Banner (Replaces alert/confirm) -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-2xl shadow-xl bg-desert-800 text-white text-sm font-medium border border-desert-400 transition-all"></div>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 0: INTRODUCTION                                             -->
+    <!-- =================================================================== -->
+    <section id="section-0" class="worksheet-section theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-desert-200 text-desert-800 dark:bg-desert-800 dark:text-desert-200 mb-1">
+            Welcome &amp; Student Information
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-desert-800 dark:text-desert-200">
+            Welcome to Mr. Rocha’s English Class!
+          </h2>
+        </div>
+        <span class="text-3xl" aria-hidden="true">🏜️🌵🐪</span>
+      </div>
+
+      <!-- Student Name & Calendar Date Picker (Shiny Blue Borders) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div>
+          <label for="student-name" class="block text-sm font-bold mb-2 text-desert-800 dark:text-desert-200">
+            Student Full Name <span class="text-sky-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Type your full name here..."
+            class="shiny-blue-box w-full px-4 py-3 text-base bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 placeholder-stone-400"
+          />
+        </div>
+
+        <div>
+          <label for="student-date" class="block text-sm font-bold mb-2 text-desert-800 dark:text-desert-200">
+            Select Date (Calendar) <span class="text-sky-500">*</span>
+          </label>
+          <input
+            type="date"
+            id="student-date"
+            class="shiny-blue-box w-full px-4 py-3 text-base bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 cursor-pointer"
+          />
+        </div>
+      </div>
+
+      <!-- Image1: ONLY shown in the Introduction -->
+      <div class="theme-subcard rounded-2xl p-4 mb-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-desert-600 dark:text-desert-300 mb-2 text-center">
+          Today's Theme: Exploring Desert Ecosystems
+        </p>
+        <div class="w-full overflow-hidden rounded-xl bg-desert-100 dark:bg-stone-900 flex items-center justify-center">
+          <img
+            id="img-intro-1"
+            src="Image1.jpg"
+            data-base="Image1"
+            alt="Desert landscape introduction illustration"
+            class="media-fit-contain"
+            onerror="handleMediaFallback(this, 'image')"
+          />
+        </div>
+      </div>
+
+      <!-- Worksheet Overview Box -->
+      <div class="rounded-2xl p-4 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-sm text-sky-900 dark:text-sky-200 mb-6">
+        <p class="font-bold mb-1">📋 How this interactive worksheet works:</p>
+        <ul class="list-disc list-inside space-y-1">
+          <li>Complete all <strong>9 Desert Activities</strong> at your own pace using the navigation buttons.</li>
+          <li>Click <strong>Check Answers</strong> inside each activity to see immediate green/red feedback. Once checked, answers are locked so your score is saved!</li>
+          <li>Click <strong>Submit</strong> at any time to view your colorful Score Report, Charts, and 8 Personalized Recommendations.</li>
+        </ul>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="nav-footer-btns flex justify-end pt-2">
+        <button type="button" onclick="goToSection(1)" class="px-6 py-3 rounded-2xl font-bold text-white bg-gradient-to-r from-desert-500 to-desert-600 hover:from-desert-600 hover:to-desert-700 shadow-md transition flex items-center gap-2 cursor-pointer">
+          <span>Start Activity 1</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 1: VIDEO DISCUSSION                                        -->
+    <!-- =================================================================== -->
+    <section id="section-1" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 1 of 9 • Writing &amp; Observation
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 1: Video Discussion
+          </h2>
+        </div>
+        <span id="badge-act-1" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-4">
+        Watch the video. Tell Mr. Rocha about the video. <strong>Write 3 sentences.</strong>
+      </p>
+
+      <!-- Video1: Full available width -->
+      <div class="w-full rounded-2xl overflow-hidden bg-black shadow-md mb-5">
+        <video
+          id="video-1"
+          src="Video1.mp4"
+          data-base="Video1"
+          controls
+          playsinline
+          class="w-full h-auto block"
+          onerror="handleMediaFallback(this, 'video')"
+        >
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- CEFR Pre-A1 Sample Sentence -->
+      <div class="theme-subcard rounded-2xl p-4 mb-5 flex items-start gap-3">
+        <span class="text-2xl" aria-hidden="true">💡</span>
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600 text-white mb-1">
+            Sample Sentence (CEFR Pre-A1)
+          </span>
+          <p class="text-base font-semibold text-desert-900 dark:text-desert-100">
+            "The desert is hot and big."
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Sentence Input Boxes -->
+      <div class="space-y-4 mb-6">
+        <div>
+          <label for="act1-s1" class="block text-sm font-bold mb-1.5">Sentence 1:</label>
+          <input type="text" id="act1-s1" placeholder="Write your first sentence about the video..." class="shiny-blue-box w-full px-4 py-3 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100" />
+          <p id="act1-fb-1" class="text-xs font-semibold mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="act1-s2" class="block text-sm font-bold mb-1.5">Sentence 2:</label>
+          <input type="text" id="act1-s2" placeholder="Write your second sentence about the video..." class="shiny-blue-box w-full px-4 py-3 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100" />
+          <p id="act1-fb-2" class="text-xs font-semibold mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="act1-s3" class="block text-sm font-bold mb-1.5">Sentence 3:</label>
+          <input type="text" id="act1-s3" placeholder="Write your third sentence about the video..." class="shiny-blue-box w-full px-4 py-3 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100" />
+          <p id="act1-fb-3" class="text-xs font-semibold mt-1 hidden"></p>
+        </div>
+      </div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(0)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-1" type="button" onclick="checkActivity1()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(2)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 2: COMIC                                                   -->
+    <!-- =================================================================== -->
+    <section id="section-2" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 2 of 9 • Visual Storytelling
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 2: Comic
+          </h2>
+        </div>
+        <span id="badge-act-2" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-4">
+        Read the story from the comic and <strong>write 3 sentences</strong>.
+      </p>
+
+      <!-- Image2: Use all available space -->
+      <div class="w-full rounded-2xl overflow-hidden theme-subcard p-2 mb-5">
+        <img
+          id="img-act-2"
+          src="Image2.jpg"
+          data-base="Image2"
+          alt="Desert comic strip story"
+          class="media-full-width"
+          onerror="handleMediaFallback(this, 'image')"
+        />
+      </div>
+
+      <!-- Simple Sample Sentence -->
+      <div class="theme-subcard rounded-2xl p-4 mb-5 flex items-start gap-3">
+        <span class="text-2xl" aria-hidden="true">💬</span>
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-desert-600 text-white mb-1">
+            Sample Sentence
+          </span>
+          <p class="text-base font-semibold text-desert-900 dark:text-desert-100">
+            "The camel walks in the hot sand."
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Sentence Inputs -->
+      <div class="space-y-4 mb-6">
+        <div>
+          <label for="act2-s1" class="block text-sm font-bold mb-1.5">Sentence 1:</label>
+          <input type="text" id="act2-s1" placeholder="Write sentence 1 about the comic story..." class="shiny-blue-box w-full px-4 py-3 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100" />
+          <p id="act2-fb-1" class="text-xs font-semibold mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="act2-s2" class="block text-sm font-bold mb-1.5">Sentence 2:</label>
+          <input type="text" id="act2-s2" placeholder="Write sentence 2 about the comic story..." class="shiny-blue-box w-full px-4 py-3 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100" />
+          <p id="act2-fb-2" class="text-xs font-semibold mt-1 hidden"></p>
+        </div>
+        <div>
+          <label for="act2-s3" class="block text-sm font-bold mb-1.5">Sentence 3:</label>
+          <input type="text" id="act2-s3" placeholder="Write sentence 3 about the comic story..." class="shiny-blue-box w-full px-4 py-3 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100" />
+          <p id="act2-fb-3" class="text-xs font-semibold mt-1 hidden"></p>
+        </div>
+      </div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(1)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-2" type="button" onclick="checkActivity2()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(3)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 3: CONVERSATION (16 LINES, CEFR A2, DYNAMIC CROSS-OUT)     -->
+    <!-- =================================================================== -->
+    <section id="section-3" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 3 of 9 • Dialogue &amp; Comprehension (CEFR A2)
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 3: Conversation
+          </h2>
+        </div>
+        <span id="badge-act-3" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-4">
+        Two students are reviewing their notes about deserts from Mr. Rocha’s class. Read <strong>Student A</strong>'s lines and choose the only matching response for <strong>Student B</strong> from each dropdown. Used responses are crossed out in the other dropdowns!
+      </p>
+
+      <!-- Image3: Fits completely and correctly -->
+      <div class="theme-subcard rounded-2xl p-3 mb-6">
+        <img
+          id="img-act-3"
+          src="Image3.jpg"
+          data-base="Image3"
+          alt="Two students studying desert notes together"
+          class="media-fit-contain"
+          onerror="handleMediaFallback(this, 'image')"
+        />
+      </div>
+
+      <!-- 16-Line Conversation Container (8 pairs rendered by JS) -->
+      <div id="conversation-container" class="space-y-4 mb-6"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(2)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-3" type="button" onclick="checkActivity3()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(4)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 4: VOCABULARY (LISTEN & REPEAT + IMAGE5)                   -->
+    <!-- =================================================================== -->
+    <section id="section-4" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 4 of 9 • Pronunciation &amp; Speaking
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 4: Vocabulary
+          </h2>
+        </div>
+        <span id="badge-act-4" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-4">
+        Study the vocabulary chart below. Click <strong>Listen</strong> to hear each word, <strong>repeat it aloud</strong> clearly, and check off each word after you practice!
+      </p>
+
+      <!-- Image5: Use all available space -->
+      <div class="w-full rounded-2xl overflow-hidden theme-subcard p-2 mb-6">
+        <img
+          id="img-act-4"
+          src="Image5.jpg"
+          data-base="Image5"
+          alt="Desert Vocabulary Chart"
+          class="media-full-width"
+          onerror="handleMediaFallback(this, 'image')"
+        />
+      </div>
+
+      <!-- Interactive Listen & Repeat Grid -->
+      <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(3)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-4" type="button" onclick="checkActivity4()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(5)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 5: DICTATION (IMAGE4 + AUDIO1..AUDIO8)                     -->
+    <!-- =================================================================== -->
+    <section id="section-5" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 5 of 9 • Listening &amp; Spelling
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 5: Dictation
+          </h2>
+        </div>
+        <span id="badge-act-5" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-4">
+        <strong>Listen and write.</strong> Play each audio clip and type the exact sentence you hear.
+      </p>
+
+      <!-- Image4: Fits completely and correctly -->
+      <div class="theme-subcard rounded-2xl p-3 mb-6">
+        <img
+          id="img-act-5"
+          src="Image4.jpg"
+          data-base="Image4"
+          alt="Desert scene for dictation"
+          class="media-fit-contain"
+          onerror="handleMediaFallback(this, 'image')"
+        />
+      </div>
+
+      <!-- 8 Audio + Dictation Inputs -->
+      <div id="dictation-container" class="space-y-4 mb-6"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(4)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-5" type="button" onclick="checkActivity5()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(6)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 6: BRAIN BREAK (24-PIECE JIGSAW PUZZLE OF IMAGE4)          -->
+    <!-- =================================================================== -->
+    <section id="section-6" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 6 of 9 • Spatial Reasoning &amp; Focus
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 6: Brain Break (24-Piece Puzzle)
+          </h2>
+        </div>
+        <span id="badge-act-6" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-4">
+        Drag and drop (or tap a piece and tap a slot) to rebuild <strong>Image4</strong> from the <strong>24 shuffled squares</strong>! Use the Target Image as your guide.
+      </p>
+
+      <!-- Timer, Placed Counter, Target Preview & Do Again Button -->
+      <div class="flex flex-wrap items-center justify-between gap-3 theme-subcard rounded-2xl p-4 mb-5">
+        <div class="flex items-center gap-4">
+          <div class="px-3.5 py-2 rounded-xl bg-white dark:bg-stone-900 border border-desert-300 dark:border-desert-700">
+            <span class="text-xs uppercase font-bold text-stone-500 block">Timer</span>
+            <span id="puzzle-timer" class="text-xl font-extrabold text-desert-600 dark:text-desert-400 font-mono">00:00</span>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-white dark:bg-stone-900 border border-desert-300 dark:border-desert-700">
+            <span class="text-xs uppercase font-bold text-stone-500 block">Correct Pieces</span>
+            <span id="puzzle-progress" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">0 / 24</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="puzzle-reset-btn" type="button" onclick="initPuzzle(true)" class="px-4 py-2.5 rounded-xl font-bold bg-amber-500 hover:bg-amber-600 text-white shadow transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Do Again</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Puzzle Workspace: Target Board + Reference Image + Shuffled Tray -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+        <!-- Main 6x4 Drop Board (24 Squares) -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-bold text-desert-800 dark:text-desert-200">🧩 Puzzle Board (Drop 24 Squares Here)</span>
+            <span class="text-xs text-stone-500">6 × 4 Grid</span>
+          </div>
+          <div id="puzzle-board" class="shiny-blue-box grid grid-cols-6 gap-0.5 bg-desert-200 dark:bg-stone-800 p-1.5 rounded-2xl">
+            <!-- 24 drop slots injected via JS -->
+          </div>
+        </div>
+
+        <!-- Target Reference Image4 -->
+        <div class="flex flex-col">
+          <span class="text-sm font-bold text-desert-800 dark:text-desert-200 mb-2">🎯 Target Image4</span>
+          <div class="theme-subcard rounded-2xl p-2 flex-grow flex flex-col items-center justify-center">
+            <img
+              id="puzzle-target-img"
+              src="Image4.jpg"
+              data-base="Image4"
+              alt="Target reference Image4"
+              class="w-full h-auto rounded-xl object-contain border border-desert-300 dark:border-desert-700"
+              onerror="handleMediaFallback(this, 'image')"
+            />
+            <p class="text-xs text-center text-desert-700 dark:text-desert-300 mt-2">
+              Match all 24 squares to complete the desert picture!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shuffled Pieces Tray -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-bold text-desert-800 dark:text-desert-200">🔀 Shuffled Pieces (Drag to Board or Tap to Select)</span>
+          <span id="puzzle-selected-hint" class="text-xs font-semibold text-sky-600 dark:text-sky-400"></span>
+        </div>
+        <div id="puzzle-tray" class="min-h-[120px] grid grid-cols-6 sm:grid-cols-8 gap-1.5 p-3 rounded-2xl theme-subcard">
+          <!-- 24 shuffled pieces injected via JS -->
+        </div>
+      </div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(5)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-6" type="button" onclick="checkActivity6()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(7)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 7: READING COMPREHENSION (IMAGE6 + AUDIO9 + 4 MCQs)        -->
+    <!-- =================================================================== -->
+    <section id="section-7" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 7 of 9 • Listening &amp; Reading Comprehension
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 7: Reading Comprehension
+          </h2>
+        </div>
+        <span id="badge-act-7" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-4">
+        <strong>Listen and read.</strong> Select the correct answer for each question.
+      </p>
+
+      <!-- Image6: Fits completely and correctly -->
+      <div class="theme-subcard rounded-2xl p-3 mb-5">
+        <img
+          id="img-act-7"
+          src="Image6.jpg"
+          data-base="Image6"
+          alt="Desert wildlife and cacti illustration"
+          class="media-fit-contain"
+          onerror="handleMediaFallback(this, 'image')"
+        />
+      </div>
+
+      <!-- Audio9 Player + Fallback Speech Reader -->
+      <div class="theme-subcard rounded-2xl p-4 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-sm font-bold text-desert-800 dark:text-desert-200">🎧 Audio 9: Listen to "Deserts"</span>
+          <button type="button" onclick="speakReadingPassage()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-desert-600 hover:bg-desert-700 text-white transition cursor-pointer">
+            🔊 Read Aloud (Voice)
+          </button>
+        </div>
+        <audio
+          id="audio-9"
+          src="Audio9.mp3"
+          data-base="Audio9"
+          controls
+          class="w-full"
+          onerror="handleMediaFallback(this, 'audio')"
+        ></audio>
+      </div>
+
+      <!-- Reading Passage -->
+      <article class="rounded-2xl p-5 sm:p-6 bg-amber-50/80 dark:bg-stone-900/90 border-2 border-desert-300 dark:border-desert-700 mb-6 leading-relaxed">
+        <h3 class="text-xl font-extrabold text-desert-800 dark:text-desert-300 mb-3">Deserts</h3>
+        <p class="text-base sm:text-lg text-stone-800 dark:text-stone-200">
+          A desert is a very dry place. It does not get much rain. Many deserts are hot, but some are cold. The Sahara Desert is one of the biggest deserts in the world. Cacti grow in many deserts because they can store water. Camels are animals that live in deserts. They can travel long distances without drinking much water. Lizards, snakes, and foxes also live in deserts. During the day, the sun can be very strong. At night, the desert may become cool. Even though deserts look empty, many plants and animals live there.
+        </p>
+      </article>
+
+      <!-- Multiple Choice Questions (4 Questions) -->
+      <div id="reading-mcq-container" class="space-y-5 mb-6"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(6)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-7" type="button" onclick="checkActivity7()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(8)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 8: SYNTAX (10 A1 SENTENCES DRAG & DROP + AUDIO)            -->
+    <!-- =================================================================== -->
+    <section id="section-8" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 8 of 9 • Sentence Structure (CEFR A1)
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 8: Syntax
+          </h2>
+        </div>
+        <span id="badge-act-8" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <p class="text-base font-medium mb-5">
+        Drag and drop (or tap) the shuffled words into each blue sentence box to form <strong>10 complete sentences</strong> about deserts. Click the speaker button on each item to hear the sentence read aloud!
+      </p>
+
+      <!-- 10 Syntax Exercises Rendered via JS -->
+      <div id="syntax-container" class="space-y-5 mb-6"></div>
+
+      <!-- Check Answers & Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(7)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-8" type="button" onclick="checkActivity8()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="goToSection(9)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold text-white bg-desert-600 hover:bg-desert-700 transition flex items-center gap-2 cursor-pointer">
+          <span>Next Activity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVITY 9: MORPHOLOGY (GRADE 2 PREFIXES & SUFFIXES)                -->
+    <!-- =================================================================== -->
+    <section id="section-9" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-desert-200 dark:border-desert-800 pb-4 mb-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 mb-1">
+            Activity 9 of 9 • Word Building (Grade 2)
+          </span>
+          <h2 class="text-2xl font-extrabold text-desert-800 dark:text-desert-200">
+            Activity 9: Morphology (Prefixes &amp; Suffixes)
+          </h2>
+        </div>
+        <span id="badge-act-9" class="px-3 py-1 rounded-full text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
+          Not Checked
+        </span>
+      </div>
+
+      <!-- Grade 2 Lesson Explanation Box -->
+      <div class="theme-subcard rounded-2xl p-5 mb-6">
+        <h3 class="text-lg font-extrabold text-desert-800 dark:text-desert-200 mb-2">
+          🧩 Word Parts Lesson: Prefixes and Suffixes
+        </h3>
+        <p class="text-sm mb-4">
+          A <strong>prefix</strong> is a word part added to the <em>beginning</em> of a base word. A <strong>suffix</strong> is a word part added to the <em>end</em> of a base word. Both change the word's meaning!
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Prefix un- -->
+          <div class="rounded-xl p-4 bg-white dark:bg-stone-900 border border-desert-300 dark:border-desert-700">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-purple-600 text-white mb-1.5">
+              Prefix: un-
+            </span>
+            <p class="text-sm font-bold mb-1">Meaning: "not" or "the opposite of"</p>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mb-2">
+              <strong>Sample Words:</strong> <u>un</u>safe, <u>un</u>covered, <u>un</u>happy
+            </p>
+            <p class="text-xs italic bg-purple-50 dark:bg-purple-950/50 p-2 rounded-lg">
+              "Walking without water in the hot desert is <strong>unsafe</strong>."
+            </p>
+          </div>
+
+          <!-- Suffix -ful -->
+          <div class="rounded-xl p-4 bg-white dark:bg-stone-900 border border-desert-300 dark:border-desert-700">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white mb-1.5">
+              Suffix: -ful
+            </span>
+            <p class="text-sm font-bold mb-1">Meaning: "full of"</p>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mb-2">
+              <strong>Sample Words:</strong> color<u>ful</u>, care<u>ful</u>, help<u>ful</u>
+            </p>
+            <p class="text-xs italic bg-emerald-50 dark:bg-emerald-950/50 p-2 rounded-lg">
+              "The desert sunset is bright and <strong>colorful</strong>."
+            </p>
+          </div>
+
+          <!-- Suffix -less -->
+          <div class="rounded-xl p-4 bg-white dark:bg-stone-900 border border-desert-300 dark:border-desert-700">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-600 text-white mb-1.5">
+              Suffix: -less
+            </span>
+            <p class="text-sm font-bold mb-1">Meaning: "without"</p>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mb-2">
+              <strong>Sample Words:</strong> water<u>less</u>, cloud<u>less</u>, treeless
+            </p>
+            <p class="text-xs italic bg-sky-50 dark:bg-sky-950/50 p-2 rounded-lg">
+              "The desert sky is blue and <strong>cloudless</strong>."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Word Bank -->
+      <div class="rounded-2xl p-4 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 mb-5">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-300 mb-2">
+          Word Bank (Use each word to complete the 8 sentences):
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">unsafe</span>
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">colorful</span>
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">waterless</span>
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">careful</span>
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">cloudless</span>
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">uncovered</span>
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">helpful</span>
+          <span class="px-3 py-1 rounded-lg text-sm font-bold bg-white dark:bg-stone-900 border border-sky-300 dark:border-sky-700">treeless</span>
+        </div>
+      </div>
+
+      <!-- 8 Morphology Sentences -->
+      <div id="morphology-container" class="space-y-4 mb-6"></div>
+
+      <!-- Check Answers & Final Submit -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(8)" class="nav-footer-btns px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="check-btn-9" type="button" onclick="checkActivity9()" class="px-6 py-3 rounded-xl font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md transition cursor-pointer">
+          Check Answers
+        </button>
+
+        <button type="button" onclick="submitWorksheet()" class="nav-footer-btns px-6 py-3 rounded-xl font-extrabold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 shadow-lg transition flex items-center gap-2 cursor-pointer">
+          <span>Submit Worksheet &amp; View Results</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- RESULTS & ANALYTICS DASHBOARD                                       -->
+    <!-- =================================================================== -->
+    <section id="section-results" class="worksheet-section hidden theme-card rounded-3xl p-5 sm:p-8 shadow-xl">
+      <!-- Top Header with Print Results Button -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-desert-300 dark:border-desert-700 pb-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-600 text-white mb-1">
+            Official Performance Report
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-desert-800 dark:text-desert-200">
+            Mr. Rocha’s English Class: Deserts — Results
+          </h2>
+        </div>
+
+        <div class="no-print flex items-center gap-2">
+          <button type="button" onclick="printResults()" class="px-5 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition flex items-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Print Results</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Metadata & Overall Score Hero Banner -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="theme-subcard rounded-2xl p-4 flex flex-col justify-center">
+          <span class="text-xs font-bold uppercase text-stone-500">Student Name</span>
+          <p id="res-student-name" class="text-lg font-extrabold text-desert-900 dark:text-desert-100 mt-0.5">—</p>
+          <span class="text-xs font-bold uppercase text-stone-500 mt-3">Date</span>
+          <p id="res-student-date" class="text-base font-bold text-desert-800 dark:text-desert-200 mt-0.5">—</p>
+        </div>
+
+        <div class="md:col-span-2 rounded-2xl p-5 bg-gradient-to-r from-desert-500 via-amber-500 to-orange-500 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-black/20 px-2.5 py-1 rounded-full">
+              Overall Worksheet Score
+            </span>
+            <div class="flex items-baseline gap-3 mt-2">
+              <span id="res-overall-percent" class="text-5xl font-black">0%</span>
+              <span id="res-overall-points" class="text-lg font-bold opacity-95">(0 / 0 pts)</span>
+            </div>
+            <p id="res-teacher-feedback" class="text-sm font-medium mt-2 bg-white/15 p-3 rounded-xl">
+              Great effort exploring desert ecosystems!
+            </p>
+          </div>
+          <!-- Circular Donut Gauge -->
+          <div class="shrink-0">
+            <canvas id="overall-donut-canvas" width="130" height="130"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colorful Bar Graphs & Skill Domain Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Activity Breakdown Bar Chart -->
+        <div class="theme-subcard rounded-2xl p-5">
+          <h3 class="text-base font-extrabold text-desert-800 dark:text-desert-200 mb-3 flex items-center gap-2">
+            <span>📊</span> Activity Performance Bar Graph
+          </h3>
+          <div id="activity-bars-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Skill Domain Radar/Bar Chart Canvas -->
+        <div class="theme-subcard rounded-2xl p-5 flex flex-col">
+          <h3 class="text-base font-extrabold text-desert-800 dark:text-desert-200 mb-3 flex items-center gap-2">
+            <span>🎨</span> Language &amp; Cognitive Skill Chart
+          </h3>
+          <div class="flex-grow flex items-center justify-center bg-white dark:bg-stone-900 rounded-xl p-3">
+            <canvas id="skills-chart-canvas" width="380" height="270" class="max-w-full h-auto"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Individual Activity Score Cards Table -->
+      <div class="theme-subcard rounded-2xl p-5 mb-6 overflow-x-auto">
+        <h3 class="text-base font-extrabold text-desert-800 dark:text-desert-200 mb-3">
+          📋 Detailed Activity Results
+        </h3>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-desert-300 dark:border-desert-700 text-desert-800 dark:text-desert-200">
+              <th class="py-2 px-3">Activity</th>
+              <th class="py-2 px-3">Status</th>
+              <th class="py-2 px-3">Score</th>
+              <th class="py-2 px-3">Percentage</th>
+            </tr>
+          </thead>
+          <tbody id="results-table-body" class="divide-y divide-desert-200 dark:divide-desert-800"></tbody>
+        </table>
+      </div>
+
+      <!-- 8 Specific Recommendations Dynamically Tailored to User Answers -->
+      <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-sky-50 to-indigo-50 dark:from-sky-950/50 dark:to-indigo-950/50 border-2 border-sky-300 dark:border-sky-800 mb-6">
+        <h3 class="text-lg font-extrabold text-sky-900 dark:text-sky-200 mb-1 flex items-center gap-2">
+          <span>🌟</span> 8 Personalized Recommendations from Mr. Rocha
+        </h3>
+        <p class="text-xs text-sky-700 dark:text-sky-300 mb-4">
+          Tailored specifically to your answers, accuracy, and completed activities:
+        </p>
+        <div id="recommendations-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Return to Worksheet Button (Hidden when printing) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-desert-200 dark:border-desert-800">
+        <button type="button" onclick="goToSection(0)" class="px-5 py-2.5 rounded-xl font-bold theme-subcard hover:opacity-90 transition cursor-pointer">
+          ← Back to Worksheet
+        </button>
+        <button type="button" onclick="printResults()" class="px-6 py-3 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition cursor-pointer">
+          🖨️ Print Results
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. SMART MEDIA EXTENSION FALLBACK HANDLER
+       Supports local files in the same folder regardless of extension (.jpg/.png/.jpeg/.webp, .mp4/.webm, .mp3/.wav/.ogg)
+       ========================================================================= */
+    const MEDIA_EXTS = {
+      image: ['.jpg', '.png', '.jpeg', '.webp', '.JPG', '.PNG'],
+      video: ['.mp4', '.webm', '.mov', '.MP4'],
+      audio: ['.mp3', '.wav', '.ogg', '.m4a', '.MP3']
+    };
+
+    function handleMediaFallback(el, type) {
+      const base = el.getAttribute('data-base');
+      if (!base) return;
+      let idx = parseInt(el.getAttribute('data-ext-idx') || '0', 10) + 1;
+      const list = MEDIA_EXTS[type] || [];
+      if (idx < list.length) {
+        el.setAttribute('data-ext-idx', idx);
+        el.src = base + list[idx];
+      } else if (type === 'image') {
+        // Clean desert SVG fallback if local file is missing during standalone preview
+        el.onerror = null;
+        el.src = `https://placehold.co/800x400/e29b48/ffffff?text=${encodeURIComponent(base + ' (Place in same folder)')}`;
+      }
+    }
+
+    /* =========================================================================
+       2. GLOBAL WORKSHEET STATE & ACTIVITY DATA
+       ========================================================================= */
+    const state = {
+      currentSection: 0,
+      locked: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false },
+      scores: {
+        1: { earned: 0, max: 3, details: [] },
+        2: { earned: 0, max: 3, details: [] },
+        3: { earned: 0, max: 8, details: [] },
+        4: { earned: 0, max: 8, details: [] },
+        5: { earned: 0, max: 8, details: [] },
+        6: { earned: 0, max: 24, details: [] },
+        7: { earned: 0, max: 4, details: [] },
+        8: { earned: 0, max: 10, details: [] },
+        9: { earned: 0, max: 8, details: [] }
+      }
+    };
+
+    const SECTION_LABELS = [
+      { id: 0, short: 'Intro', title: 'Introduction' },
+      { id: 1, short: 'Act 1', title: 'Video Discussion' },
+      { id: 2, short: 'Act 2', title: 'Comic' },
+      { id: 3, short: 'Act 3', title: 'Conversation' },
+      { id: 4, short: 'Act 4', title: 'Vocabulary' },
+      { id: 5, short: 'Act 5', title: 'Dictation' },
+      { id: 6, short: 'Act 6', title: 'Brain Break' },
+      { id: 7, short: 'Act 7', title: 'Reading' },
+      { id: 8, short: 'Act 8', title: 'Syntax' },
+      { id: 9, short: 'Act 9', title: 'Morphology' },
+      { id: 'results', short: 'Results', title: 'Results Dashboard' }
+    ];
+
+    /* =========================================================================
+       3. NAVIGATION, SCROLL TO TOP, DARK MODE & TOAST NOTIFICATIONS
+       ========================================================================= */
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(banner._timer);
+      banner._timer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('theme-label').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      if (state.currentSection === 'results') {
+        renderCharts();
+      }
+    }
+
+    function goToSection(sectionId) {
+      state.currentSection = sectionId;
+      document.querySelectorAll('.worksheet-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`section-${sectionId}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+      renderNavPills();
+      // Mandatory: Go to the top of the page whenever advancing or going back
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavPills() {
+      const container = document.getElementById('section-nav-pills');
+      container.innerHTML = SECTION_LABELS.map(item => {
+        const isActive = state.currentSection === item.id;
+        const isChecked = typeof item.id === 'number' && item.id >= 1 && state.locked[item.id];
+        let classes = 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1 ';
+        if (isActive) {
+          classes += 'bg-desert-600 text-white shadow';
+        } else if (isChecked) {
+          classes += 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 border border-emerald-400';
+        } else {
+          classes += 'theme-subcard hover:opacity-80';
+        }
+        const checkMark = isChecked ? '✓ ' : '';
+        const action = item.id === 'results' ? 'submitWorksheet()' : `goToSection(${item.id})`;
+        return `<button type="button" onclick="${action}" class="${classes}">${checkMark}${item.short}</button>`;
+      }).join('');
+    }
+
+    function updateProgressBar() {
+      let checkedCount = 0;
+      for (let i = 1; i <= 9; i++) {
+        if (state.locked[i]) checkedCount++;
+      }
+      const pct = Math.round((checkedCount / 9) * 100);
+      document.getElementById('progress-status-text').textContent = `Progress: ${checkedCount} of 9 Activities Checked`;
+      document.getElementById('progress-percent-text').textContent = `${pct}%`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      renderNavPills();
+    }
+
+    function lockActivity(actNum, earned, max) {
+      state.locked[actNum] = true;
+      state.scores[actNum].earned = earned;
+      state.scores[actNum].max = max;
+      const btn = document.getElementById(`check-btn-${actNum}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '✓ Checked & Locked';
+        btn.className = 'px-6 py-3 rounded-xl font-bold text-white bg-emerald-600 opacity-90 cursor-not-allowed';
+      }
+      const badge = document.getElementById(`badge-act-${actNum}`);
+      if (badge) {
+        badge.textContent = `Score: ${earned} / ${max}`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white';
+      }
+      updateProgressBar();
+    }
+
+    /* =========================================================================
+       4. ACTIVITY 1 & ACTIVITY 2: SENTENCE VALIDATION & LOCKING
+       ========================================================================= */
+    function evaluateSentence(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return { valid: false, reason: 'No sentence written.' };
+      const words = trimmed.split(/\s+/).filter(Boolean);
+      if (words.length < 3) {
+        return { valid: false, reason: 'Please write a complete sentence (at least 3 words).' };
+      }
+      return { valid: true, reason: 'Great complete sentence!' };
+    }
+
+    function checkActivity1() {
+      if (state.locked[1]) return;
+      let earned = 0;
+      const details = [];
+      for (let i = 1; i <= 3; i++) {
+        const input = document.getElementById(`act1-s${i}`);
+        const fb = document.getElementById(`act1-fb-${i}`);
+        const res = evaluateSentence(input.value);
+        input.disabled = true;
+        fb.classList.remove('hidden');
+        if (res.valid) {
+          earned++;
+          input.classList.add('answer-correct');
+          fb.textContent = `✓ ${res.reason}`;
+          fb.className = 'text-xs font-bold mt-1 text-emerald-600 dark:text-emerald-400';
+        } else {
+          input.classList.add('answer-incorrect');
+          fb.textContent = `✗ ${res.reason} (Example: "The desert has sand.")`;
+          fb.className = 'text-xs font-bold mt-1 text-red-600 dark:text-red-400';
+        }
+        details.push(res.valid);
+      }
+      state.scores[1].details = details;
+      lockActivity(1, earned, 3);
+      showToast(`Activity 1 checked! You scored ${earned}/3.`);
+    }
+
+    function checkActivity2() {
+      if (state.locked[2]) return;
+      let earned = 0;
+      const details = [];
+      for (let i = 1; i <= 3; i++) {
+        const input = document.getElementById(`act2-s${i}`);
+        const fb = document.getElementById(`act2-fb-${i}`);
+        const res = evaluateSentence(input.value);
+        input.disabled = true;
+        fb.classList.remove('hidden');
+        if (res.valid) {
+          earned++;
+          input.classList.add('answer-correct');
+          fb.textContent = `✓ ${res.reason}`;
+          fb.className = 'text-xs font-bold mt-1 text-emerald-600 dark:text-emerald-400';
+        } else {
+          input.classList.add('answer-incorrect');
+          fb.textContent = `✗ ${res.reason} (Example: "The camel is thirsty.")`;
+          fb.className = 'text-xs font-bold mt-1 text-red-600 dark:text-red-400';
+        }
+        details.push(res.valid);
+      }
+      state.scores[2].details = details;
+      lockActivity(2, earned, 3);
+      showToast(`Activity 2 checked! You scored ${earned}/3.`);
+    }
+
+    /* =========================================================================
+       5. ACTIVITY 3: CONVERSATION (16 LINES, CEFR A2, UNNUMBERED B, CROSS-OUT)
+       ========================================================================= */
+    const CONVERSATION_PAIRS = [
+      {
+        id: 'c1',
+        a: "Hi Leo! Are you ready to review our notes from Mr. Rocha’s class about deserts?",
+        b: "Yes, I am! Let’s check our notebooks together before the quiz."
+      },
+      {
+        id: 'c2',
+        a: "First, what makes a place a desert according to Mr. Rocha?",
+        b: "A desert is a very dry area that gets almost no rain all year."
+      },
+      {
+        id: 'c3',
+        a: "Right! Are all deserts hot during the day and night?",
+        b: "No, they aren't. Some deserts are cold, and even hot deserts get cool at night."
+      },
+      {
+        id: 'c4',
+        a: "Which huge desert in Africa did we label on our world map?",
+        b: "We labeled the Sahara Desert, which is one of the largest deserts on Earth."
+      },
+      {
+        id: 'c5',
+        a: "How do cacti survive in the desert without regular rain?",
+        b: "Cacti store water inside their thick stems and have spines instead of leaves."
+      },
+      {
+        id: 'c6',
+        a: "That’s so smart! And why can camels walk across the sand for many days?",
+        b: "Camels can travel long distances without drinking much water."
+      },
+      {
+        id: 'c7',
+        a: "Besides camels, what other animals did Mr. Rocha show in his slides?",
+        b: "He showed lizards, snakes, and desert foxes hiding from the strong sun."
+      },
+      {
+        id: 'c8',
+        a: "Thanks for helping me study, Leo! Do you feel confident about our desert lesson now?",
+        b: "Definitely! Mr. Rocha’s examples made everything easy to remember."
+      }
+    ];
+
+    // Shuffled order of Student B responses (unnumbered)
+    const SHUFFLED_B_OPTIONS = [
+      CONVERSATION_PAIRS[4],
+      CONVERSATION_PAIRS[1],
+      CONVERSATION_PAIRS[6],
+      CONVERSATION_PAIRS[0],
+      CONVERSATION_PAIRS[7],
+      CONVERSATION_PAIRS[2],
+      CONVERSATION_PAIRS[5],
+      CONVERSATION_PAIRS[3]
+    ];
+
+    function strikeText(str) {
+      return str.split('').map(ch => ch + '\u0336').join('');
+    }
+
+    function initConversation() {
+      const container = document.getElementById('conversation-container');
+      container.innerHTML = CONVERSATION_PAIRS.map((pair, idx) => {
+        const optionsHtml = SHUFFLED_B_OPTIONS.map(opt =>
+          `<option value="${opt.id}" data-raw="${opt.b.replace(/"/g, '&quot;')}">${opt.b}</option>`
+        ).join('');
+
+        return `
+          <div class="theme-subcard rounded-2xl p-4 space-y-3">
+            <!-- Student A Line -->
+            <div class="flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-desert-600 text-white shrink-0 mt-0.5">
+                Student A (${idx * 2 + 1})
+              </span>
+              <p class="text-sm sm:text-base font-semibold text-desert-950 dark:text-desert-100">
+                ${pair.a}
+              </p>
+            </div>
+
+            <!-- Student B Dropdown -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pl-0 sm:pl-6">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-600 text-white shrink-0 w-fit">
+                Student B (${idx * 2 + 2})
+              </span>
+              <select
+                id="conv-select-${pair.id}"
+                onchange="updateConversationCrossOuts()"
+                class="shiny-blue-box w-full px-3 py-2.5 text-sm bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 cursor-pointer"
+              >
+                <option value="">-- Select Student B's response --</option>
+                ${optionsHtml}
+              </select>
+            </div>
+            <p id="conv-fb-${pair.id}" class="text-xs font-bold hidden pl-0 sm:pl-6"></p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateConversationCrossOuts() {
+      // Gather all currently selected option IDs across all 8 dropdowns
+      const selectedMap = {};
+      CONVERSATION_PAIRS.forEach(p => {
+        const sel = document.getElementById(`conv-select-${p.id}`);
+        if (sel && sel.value) {
+          selectedMap[p.id] = sel.value;
+        }
+      });
+
+      const usedIds = new Set(Object.values(selectedMap));
+
+      // Update options in every dropdown: cross out items chosen in OTHER dropdowns
+      CONVERSATION_PAIRS.forEach(p => {
+        const sel = document.getElementById(`conv-select-${p.id}`);
+        const myChoice = sel.value;
+        Array.from(sel.options).forEach(opt => {
+          if (!opt.value) return;
+          const rawText = opt.getAttribute('data-raw');
+          if (usedIds.has(opt.value) && opt.value !== myChoice) {
+            opt.textContent = `✕ ${strikeText(rawText)} (Already Selected)`;
+            opt.style.color = '#9ca3af';
+          } else {
+            opt.textContent = rawText;
+            opt.style.color = '';
+          }
+        });
+      });
+    }
+
+    function checkActivity3() {
+      if (state.locked[3]) return;
+      let earned = 0;
+      const details = [];
+      CONVERSATION_PAIRS.forEach(pair => {
+        const sel = document.getElementById(`conv-select-${pair.id}`);
+        const fb = document.getElementById(`conv-fb-${pair.id}`);
+        const isCorrect = sel.value === pair.id;
+        sel.disabled = true;
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          earned++;
+          sel.classList.add('answer-correct');
+          fb.textContent = '✓ Correct response!';
+          fb.className = 'text-xs font-bold pl-0 sm:pl-6 text-emerald-600 dark:text-emerald-400';
+        } else {
+          sel.classList.add('answer-incorrect');
+          fb.textContent = `✗ Correct response: "${pair.b}"`;
+          fb.className = 'text-xs font-bold pl-0 sm:pl-6 text-red-600 dark:text-red-400';
+        }
+        details.push(isCorrect);
+      });
+      state.scores[3].details = details;
+      lockActivity(3, earned, 8);
+      showToast(`Activity 3 checked! You scored ${earned}/8.`);
+    }
+
+    /* =========================================================================
+       6. ACTIVITY 4: VOCABULARY LISTEN & REPEAT
+       ========================================================================= */
+    const VOCAB_WORDS = [
+      { word: 'Desert', phonetic: '/ˈdez.ɚt/', def: 'A very dry land with little rain.', emoji: '🏜️' },
+      { word: 'Cactus', phonetic: '/ˈkæk.təs/', def: 'A prickly desert plant that stores water.', emoji: '🌵' },
+      { word: 'Camel', phonetic: '/ˈkæm.əl/', def: 'A desert animal that travels far without water.', emoji: '🐪' },
+      { word: 'Sand', phonetic: '/sænd/', def: 'Tiny loose grains of rock covering dunes.', emoji: '⏳' },
+      { word: 'Lizard', phonetic: '/ˈlɪz.ɚd/', def: 'A small reptile that warms itself on rocks.', emoji: '🦎' },
+      { word: 'Oasis', phonetic: '/oʊˈeɪ.sɪs/', def: 'A green place with water in the desert.', emoji: '🌴' },
+      { word: 'Dry', phonetic: '/draɪ/', def: 'Having very little or no water or moisture.', emoji: '☀️' },
+      { word: 'Scorpion', phonetic: '/ˈskɔːr.pi.ən/', def: 'A desert creature with pincers and a curved tail.', emoji: '🦂' }
+    ];
+
+    function speakText(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function initVocabulary() {
+      const grid = document.getElementById('vocab-grid');
+      grid.innerHTML = VOCAB_WORDS.map((item, idx) => `
+        <div id="vocab-card-${idx}" class="theme-subcard rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-2xl" aria-hidden="true">${item.emoji}</span>
+                <h3 class="text-lg font-extrabold text-desert-900 dark:text-desert-100">${item.word}</h3>
+                <span class="text-xs text-stone-500 dark:text-stone-400 font-mono">${item.phonetic}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-desert-700 dark:text-desert-300 mt-1">${item.def}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-desert-200 dark:border-desert-800">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="speakText('${item.word}', 0.95)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-desert-600 hover:bg-desert-700 text-white transition cursor-pointer">
+                🔊 Listen
+              </button>
+              <button type="button" onclick="speakText('${item.word}', 0.6)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition cursor-pointer">
+                🐢 Slow
+              </button>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer select-none px-2.5 py-1.5 rounded-xl bg-white dark:bg-stone-900 border border-sky-400">
+              <input type="checkbox" id="vocab-check-${idx}" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+              <span>I repeated it</span>
+            </label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkActivity4() {
+      if (state.locked[4]) return;
+      let earned = 0;
+      const details = [];
+      VOCAB_WORDS.forEach((_, idx) => {
+        const cb = document.getElementById(`vocab-check-${idx}`);
+        const card = document.getElementById(`vocab-card-${idx}`);
+        cb.disabled = true;
+        if (cb.checked) {
+          earned++;
+          card.classList.add('answer-correct');
+        } else {
+          card.classList.add('answer-incorrect');
+        }
+        details.push(cb.checked);
+      });
+      state.scores[4].details = details;
+      lockActivity(4, earned, 8);
+      showToast(`Activity 4 checked! You practiced ${earned}/8 words.`);
+    }
+
+    /* =========================================================================
+       7. ACTIVITY 5: DICTATION (AUDIO1..AUDIO8 + ANSWER KEY)
+       ========================================================================= */
+    const DICTATION_ITEMS = [
+      { num: 1, base: 'Audio1', key: 'The desert is very hot.', alts: ['the desert is very hot'] },
+      { num: 2, base: 'Audio2', key: 'Deserts have sand.', alts: ['deserts have sand'] },
+      { num: 3, base: 'Audio3', key: 'I see a cactus in the desert.', alts: ['i see a cactus in the desert'] },
+      { num: 4, base: 'Audio4', key: 'Many animals live in the desert.', alts: ['many animals live in the desert'] },
+      { num: 5, base: 'Audio5', key: 'Camels lives in the desert.', alts: ['camels lives in the desert', 'camels live in the desert'] },
+      { num: 6, base: 'Audio6', key: 'A desert is dry.', alts: ['a desert is dry'] },
+      { num: 7, base: 'Audio7', key: 'Lizards live in the desert.', alts: ['lizards live in the desert'] },
+      { num: 8, base: 'Audio8', key: 'The desert is fantastic.', alts: ['the desert is fantastic'] }
+    ];
+
+    function initDictation() {
+      const container = document.getElementById('dictation-container');
+      container.innerHTML = DICTATION_ITEMS.map(item => `
+        <div class="theme-subcard rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-desert-800 dark:text-desert-200">
+              🎧 Audio ${item.num}
+            </span>
+            <button type="button" onclick="speakText('${item.key.replace(/'/g, "\\'")}', 0.85)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-desert-600 hover:bg-desert-700 text-white transition cursor-pointer">
+              🔊 Voice Backup
+            </button>
+          </div>
+          <audio
+            src="${item.base}.mp3"
+            data-base="${item.base}"
+            controls
+            class="w-full h-10"
+            onerror="handleMediaFallback(this, 'audio')"
+          ></audio>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base text-desert-700 dark:text-desert-300">${item.num}.</span>
+            <input
+              type="text"
+              id="dict-input-${item.num}"
+              placeholder="Type sentence ${item.num} here..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100"
+            />
+          </div>
+          <p id="dict-fb-${item.num}" class="text-xs font-bold hidden pl-5"></p>
+        </div>
+      `).join('');
+    }
+
+    function normalizeSentence(str) {
+      return str.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+    }
+
+    function checkActivity5() {
+      if (state.locked[5]) return;
+      let earned = 0;
+      const details = [];
+      DICTATION_ITEMS.forEach(item => {
+        const input = document.getElementById(`dict-input-${item.num}`);
+        const fb = document.getElementById(`dict-fb-${item.num}`);
+        const userNorm = normalizeSentence(input.value);
+        const isCorrect = item.alts.includes(userNorm);
+        input.disabled = true;
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          earned++;
+          input.classList.add('answer-correct');
+          fb.textContent = `✓ Correct! (${item.key})`;
+          fb.className = 'text-xs font-bold pl-5 text-emerald-600 dark:text-emerald-400';
+        } else {
+          input.classList.add('answer-incorrect');
+          fb.textContent = `✗ Answer Key: "${item.key}"`;
+          fb.className = 'text-xs font-bold pl-5 text-red-600 dark:text-red-400';
+        }
+        details.push(isCorrect);
+      });
+      state.scores[5].details = details;
+      lockActivity(5, earned, 8);
+      showToast(`Activity 5 checked! You scored ${earned}/8.`);
+    }
+
+    /* =========================================================================
+       8. ACTIVITY 6: BRAIN BREAK (24-SQUARE JIGSAW PUZZLE OF IMAGE4)
+       ========================================================================= */
+    const PUZZLE_COLS = 6;
+    const PUZZLE_ROWS = 4;
+    const PUZZLE_TOTAL = 24;
+    let puzzleSlots = new Array(PUZZLE_TOTAL).fill(null); // index -> pieceId or null
+    let puzzleTrayPieces = []; // array of pieceIds currently in tray
+    let selectedPieceId = null;
+    let puzzleTimerInterval = null;
+    let puzzleSeconds = 0;
+    let puzzleTimerStarted = false;
+    let puzzleImageSrc = 'Image4.jpg';
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startPuzzleTimer() {
+      if (puzzleTimerStarted || state.locked[6]) return;
+      puzzleTimerStarted = true;
+      puzzleTimerInterval = setInterval(() => {
+        puzzleSeconds++;
+        document.getElementById('puzzle-timer').textContent = formatTimer(puzzleSeconds);
+      }, 1000);
+    }
+
+    function stopPuzzleTimer() {
+      clearInterval(puzzleTimerInterval);
+      puzzleTimerStarted = false;
+    }
+
+    function createPuzzlePieceElement(pieceId, isPlaced) {
+      const row = Math.floor(pieceId / PUZZLE_COLS);
+      const col = pieceId % PUZZLE_COLS;
+      const bgPosX = (col / (PUZZLE_COLS - 1)) * 100;
+      const bgPosY = (row / (PUZZLE_ROWS - 1)) * 100;
+
+      const div = document.createElement('div');
+      div.draggable = !state.locked[6];
+      div.dataset.pieceId = pieceId;
+      div.className = `puzzle-slot rounded-md border ${
+        selectedPieceId === pieceId ? 'ring-4 ring-sky-400 border-sky-500' : 'border-desert-400/70'
+      } shadow-sm cursor-grab select-none`;
+
+      // Slice Image4 using background-size 600% 400%
+      div.style.backgroundImage = `url('${puzzleImageSrc}')`;
+      div.style.backgroundSize = `${PUZZLE_COLS * 100}% ${PUZZLE_ROWS * 100}%`;
+      div.style.backgroundPosition = `${bgPosX}% ${bgPosY}%`;
+      div.style.backgroundRepeat = 'no-repeat';
+
+      // Drag start
+      div.addEventListener('dragstart', (e) => {
+        if (state.locked[6]) {
+          e.preventDefault();
+          return;
+        }
+        startPuzzleTimer();
+        e.dataTransfer.setData('text/plain', String(pieceId));
+        selectedPieceId = pieceId;
+      });
+
+      // Tap/Click selection for mobile & tablets
+      div.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (state.locked[6]) return;
+        startPuzzleTimer();
+        if (selectedPieceId === pieceId) {
+          selectedPieceId = null;
+        } else {
+          selectedPieceId = pieceId;
+        }
+        document.getElementById('puzzle-selected-hint').textContent =
+          selectedPieceId !== null ? `Selected piece #${selectedPieceId + 1} — tap a board square!` : '';
+        renderPuzzle();
+      });
+
+      return div;
+    }
+
+    function placePieceInSlot(pieceId, targetSlotIdx) {
+      if (state.locked[6]) return;
+      startPuzzleTimer();
+
+      // Remove piece from wherever it currently is (tray or another slot)
+      const prevSlotIdx = puzzleSlots.indexOf(pieceId);
+      const existingInTarget = puzzleSlots[targetSlotIdx];
+
+      if (prevSlotIdx !== -1) {
+        puzzleSlots[prevSlotIdx] = existingInTarget; // swap if target had a piece
+      } else {
+        const trayIdx = puzzleTrayPieces.indexOf(pieceId);
+        if (trayIdx !== -1) puzzleTrayPieces.splice(trayIdx, 1);
+        if (existingInTarget !== null) {
+          puzzleTrayPieces.push(existingInTarget);
+        }
+      }
+
+      puzzleSlots[targetSlotIdx] = pieceId;
+      selectedPieceId = null;
+      document.getElementById('puzzle-selected-hint').textContent = '';
+      renderPuzzle();
+    }
+
+    function returnPieceToTray(pieceId) {
+      if (state.locked[6]) return;
+      const slotIdx = puzzleSlots.indexOf(pieceId);
+      if (slotIdx !== -1) {
+        puzzleSlots[slotIdx] = null;
+        if (!puzzleTrayPieces.includes(pieceId)) {
+          puzzleTrayPieces.push(pieceId);
+        }
+        selectedPieceId = null;
+        renderPuzzle();
+      }
+    }
+
+    function renderPuzzle() {
+      const board = document.getElementById('puzzle-board');
+      const tray = document.getElementById('puzzle-tray');
+      board.innerHTML = '';
+      tray.innerHTML = '';
+
+      let correctCount = 0;
+
+      // Render 24 target slots on the board
+      for (let i = 0; i < PUZZLE_TOTAL; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'puzzle-slot rounded-md border border-dashed border-desert-400 dark:border-stone-600 bg-white/60 dark:bg-stone-900/60 flex items-center justify-center';
+
+        slot.addEventListener('dragover', (e) => {
+          if (state.locked[6]) return;
+          e.preventDefault();
+          slot.classList.add('drag-over');
+        });
+        slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+        slot.addEventListener('drop', (e) => {
+          e.preventDefault();
+          slot.classList.remove('drag-over');
+          const pid = parseInt(e.dataTransfer.getData('text/plain'), 10);
+          if (!isNaN(pid)) placePieceInSlot(pid, i);
+        });
+
+        // Tap slot to place selected piece
+        slot.addEventListener('click', () => {
+          if (state.locked[6]) return;
+          if (selectedPieceId !== null) {
+            placePieceInSlot(selectedPieceId, i);
+          }
+        });
+
+        const placedId = puzzleSlots[i];
+        if (placedId !== null) {
+          if (placedId === i) correctCount++;
+          const pieceEl = createPuzzlePieceElement(placedId, true);
+          pieceEl.style.width = '100%';
+          pieceEl.style.height = '100%';
+          if (state.locked[6]) {
+            pieceEl.classList.add(placedId === i ? 'ring-2' : 'opacity-60');
+            pieceEl.style.borderColor = placedId === i ? '#16a34a' : '#dc2626';
+          }
+          slot.appendChild(pieceEl);
+        } else {
+          slot.innerHTML = `<span class="text-[10px] font-bold text-stone-400 select-none">${i + 1}</span>`;
+        }
+
+        board.appendChild(slot);
+      }
+
+      // Allow dropping pieces back into the tray
+      tray.ondragover = (e) => {
+        if (!state.locked[6]) e.preventDefault();
+      };
+      tray.ondrop = (e) => {
+        e.preventDefault();
+        const pid = parseInt(e.dataTransfer.getData('text/plain'), 10);
+        if (!isNaN(pid)) returnPieceToTray(pid);
+      };
+
+      // Render remaining shuffled pieces in tray
+      puzzleTrayPieces.forEach(pid => {
+        const pieceEl = createPuzzlePieceElement(pid, false);
+        tray.appendChild(pieceEl);
+      });
+
+      document.getElementById('puzzle-progress').textContent = `${correctCount} / 24`;
+
+      if (correctCount === PUZZLE_TOTAL && puzzleTimerStarted) {
+        stopPuzzleTimer();
+        showToast(`🎉 Amazing! You solved the 24-piece desert puzzle in ${formatTimer(puzzleSeconds)}!`);
+      }
+    }
+
+    function initPuzzle(isReset = false) {
+      if (state.locked[6]) {
+        showToast('Activity 6 is already checked and locked.');
+        return;
+      }
+      stopPuzzleTimer();
+      puzzleSeconds = 0;
+      selectedPieceId = null;
+      document.getElementById('puzzle-timer').textContent = '00:00';
+      document.getElementById('puzzle-selected-hint').textContent = '';
+
+      // Sync actual resolved Image4 source (in case fallback extension was triggered)
+      const targetImg = document.getElementById('puzzle-target-img');
+      if (targetImg && targetImg.src) {
+        puzzleImageSrc = targetImg.src;
+      }
+
+      puzzleSlots = new Array(PUZZLE_TOTAL).fill(null);
+      puzzleTrayPieces = Array.from({ length: PUZZLE_TOTAL }, (_, i) => i);
+
+      // Fisher-Yates Shuffle
+      for (let i = puzzleTrayPieces.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [puzzleTrayPieces[i], puzzleTrayPieces[j]] = [puzzleTrayPieces[j], puzzleTrayPieces[i]];
+      }
+
+      renderPuzzle();
+      if (isReset) showToast('Puzzle pieces shuffled! Timer reset.');
+    }
+
+    function checkActivity6() {
+      if (state.locked[6]) return;
+      stopPuzzleTimer();
+      let earned = 0;
+      const details = [];
+      for (let i = 0; i < PUZZLE_TOTAL; i++) {
+        const ok = puzzleSlots[i] === i;
+        if (ok) earned++;
+        details.push(ok);
+      }
+      state.scores[6].details = details;
+      const resetBtn = document.getElementById('puzzle-reset-btn');
+      if (resetBtn) {
+        resetBtn.disabled = true;
+        resetBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+      lockActivity(6, earned, 24);
+      renderPuzzle();
+      showToast(`Activity 6 checked! ${earned}/24 pieces in the right spot.`);
+    }
+
+    /* =========================================================================
+       9. ACTIVITY 7: READING COMPREHENSION (4 MCQs)
+       ========================================================================= */
+    const READING_TEXT = "A desert is a very dry place. It does not get much rain. Many deserts are hot, but some are cold. The Sahara Desert is one of the biggest deserts in the world. Cacti grow in many deserts because they can store water. Camels are animals that live in deserts. They can travel long distances without drinking much water. Lizards, snakes, and foxes also live in deserts. During the day, the sun can be very strong. At night, the desert may become cool. Even though deserts look empty, many plants and animals live there.";
+
+    const READING_QUESTIONS = [
+      {
+        num: 1,
+        q: "1. What is a desert?",
+        options: { A: "A wet forest", B: "A dry place", C: "A deep ocean", D: "A snowy mountain" },
+        answer: "B"
+      },
+      {
+        num: 2,
+        q: "2. What plant grows in many deserts?",
+        options: { A: "Pine tree", B: "Rose bush", C: "Cactus", D: "Apple tree" },
+        answer: "C"
+      },
+      {
+        num: 3,
+        q: "3. Which animal can travel long distances in the desert?",
+        options: { A: "Camel", B: "Dolphin", C: "Penguin", D: "Frog" },
+        answer: "A"
+      },
+      {
+        num: 4,
+        q: "4. What may happen in the desert at night?",
+        options: { A: "It may become cool", B: "It may flood", C: "It may snow every day", D: "It may stay very hot" },
+        answer: "A"
+      }
+    ];
+
+    function speakReadingPassage() {
+      speakText(READING_TEXT, 0.9);
+    }
+
+    function initReading() {
+      const container = document.getElementById('reading-mcq-container');
+      container.innerHTML = READING_QUESTIONS.map(item => {
+        const optsHtml = Object.entries(item.options).map(([letter, text]) => `
+          <label id="mcq-label-${item.num}-${letter}" class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-stone-900 border border-desert-300 dark:border-desert-700 hover:border-sky-400 cursor-pointer transition">
+            <input type="radio" name="mcq-${item.num}" value="${letter}" class="w-4 h-4 accent-sky-600 cursor-pointer" />
+            <span class="font-extrabold text-desert-700 dark:text-desert-300">${letter}.</span>
+            <span class="text-sm sm:text-base font-medium">${text}</span>
+          </label>
+        `).join('');
+
+        return `
+          <div id="mcq-card-${item.num}" class="theme-subcard rounded-2xl p-4 sm:p-5">
+            <p class="text-base font-extrabold text-desert-900 dark:text-desert-100 mb-3">${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optsHtml}
+            </div>
+            <p id="mcq-fb-${item.num}" class="text-xs font-bold mt-2 hidden"></p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkActivity7() {
+      if (state.locked[7]) return;
+      let earned = 0;
+      const details = [];
+      READING_QUESTIONS.forEach(item => {
+        const radios = document.querySelectorAll(`input[name="mcq-${item.num}"]`);
+        let chosen = null;
+        radios.forEach(r => {
+          if (r.checked) chosen = r.value;
+          r.disabled = true;
+        });
+        const card = document.getElementById(`mcq-card-${item.num}`);
+        const fb = document.getElementById(`mcq-fb-${item.num}`);
+        fb.classList.remove('hidden');
+
+        const isCorrect = chosen === item.answer;
+        if (isCorrect) {
+          earned++;
+          card.classList.add('answer-correct');
+          fb.textContent = `✓ Correct! (${item.answer}. ${item.options[item.answer]})`;
+          fb.className = 'text-xs font-bold mt-2 text-emerald-600 dark:text-emerald-400';
+        } else {
+          card.classList.add('answer-incorrect');
+          fb.textContent = `✗ Correct Answer: ${item.answer}. ${item.options[item.answer]}`;
+          fb.className = 'text-xs font-bold mt-2 text-red-600 dark:text-red-400';
+        }
+        details.push(isCorrect);
+      });
+      state.scores[7].details = details;
+      lockActivity(7, earned, 4);
+      showToast(`Activity 7 checked! You scored ${earned}/4.`);
+    }
+
+    /* =========================================================================
+       10. ACTIVITY 8: SYNTAX (10 A1 SENTENCES DRAG & DROP + AUDIO)
+       ========================================================================= */
+    const SYNTAX_SENTENCES = [
+      { id: 1, words: ['The', 'sun', 'is', 'very', 'hot.'] },
+      { id: 2, words: ['A', 'camel', 'drinks', 'water.'] },
+      { id: 3, words: ['Cacti', 'grow', 'in', 'the', 'sand.'] },
+      { id: 4, words: ['Snakes', 'live', 'under', 'rocks.'] },
+      { id: 5, words: ['The', 'desert', 'night', 'is', 'cold.'] },
+      { id: 6, words: ['Foxes', 'hunt', 'at', 'night.'] },
+      { id: 7, words: ['Sand', 'covers', 'the', 'land.'] },
+      { id: 8, words: ['Rain', 'rarely', 'falls', 'here.'] },
+      { id: 9, words: ['Lizards', 'like', 'warm', 'rocks.'] },
+      { id: 10, words: ['Some', 'deserts', 'have', 'snow.'] }
+    ];
+
+    const syntaxState = {}; // id -> { bank: [...], placed: [...] }
+
+    function shuffleWords(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      // Ensure it isn't accidentally identical to target order
+      if (copy.join(' ') === arr.join(' ') && copy.length > 1) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+      }
+      return copy;
+    }
+
+    function initSyntax() {
+      const container = document.getElementById('syntax-container');
+      SYNTAX_SENTENCES.forEach(item => {
+        syntaxState[item.id] = {
+          bank: shuffleWords(item.words),
+          placed: []
+        };
+      });
+
+      container.innerHTML = SYNTAX_SENTENCES.map(item => {
+        const fullSentence = item.words.join(' ').replace(/'/g, "\\'");
+        return `
+          <div class="theme-subcard rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-desert-800 dark:text-desert-200">
+                Sentence ${item.id}
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="speakText('${fullSentence}', 0.88)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-desert-600 hover:bg-desert-700 text-white transition flex items-center gap-1 cursor-pointer">
+                  <span>🔊 Listen to Sentence</span>
+                </button>
+                <button id="syntax-clear-${item.id}" type="button" onclick="resetSyntaxRow(${item.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-stone-200 dark:bg-stone-700 hover:opacity-80 transition cursor-pointer">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Shiny Blue Answer Drop Zone -->
+            <div
+              id="syntax-drop-${item.id}"
+              ondragover="event.preventDefault()"
+              ondrop="handleSyntaxDrop(event, ${item.id}, 'placed')"
+              class="shiny-blue-box min-h-[54px] p-2.5 bg-white dark:bg-stone-900 flex flex-wrap items-center gap-2"
+            ></div>
+
+            <!-- Shuffled Word Bank -->
+            <div
+              id="syntax-bank-${item.id}"
+              ondragover="event.preventDefault()"
+              ondrop="handleSyntaxDrop(event, ${item.id}, 'bank')"
+              class="min-h-[46px] p-2 rounded-xl bg-desert-100/80 dark:bg-stone-800/80 flex flex-wrap items-center gap-2"
+            ></div>
+
+            <p id="syntax-fb-${item.id}" class="text-xs font-bold hidden"></p>
+          </div>
+        `;
+      }).join('');
+
+      SYNTAX_SENTENCES.forEach(item => renderSyntaxRow(item.id));
+    }
+
+    function renderSyntaxRow(id) {
+      const dropEl = document.getElementById(`syntax-drop-${id}`);
+      const bankEl = document.getElementById(`syntax-bank-${id}`);
+      const row = syntaxState[id];
+
+      dropEl.innerHTML = row.placed.length === 0
+        ? `<span class="text-xs text-stone-400 italic select-none">Drag or tap words here to build the sentence...</span>`
+        : row.placed.map((w, idx) => `
+            <button
+              type="button"
+              draggable="${!state.locked[8]}"
+              ondragstart="event.dataTransfer.setData('text/plain', JSON.stringify({id:${id}, from:'placed', index:${idx}}))"
+              onclick="moveSyntaxWord(${id}, 'placed', ${idx})"
+              class="word-tile px-3 py-1.5 rounded-xl text-sm font-bold bg-sky-600 text-white shadow-sm"
+            >${w}</button>
+          `).join('');
+
+      bankEl.innerHTML = row.bank.map((w, idx) => `
+        <button
+          type="button"
+          draggable="${!state.locked[8]}"
+          ondragstart="event.dataTransfer.setData('text/plain', JSON.stringify({id:${id}, from:'bank', index:${idx}}))"
+          onclick="moveSyntaxWord(${id}, 'bank', ${idx})"
+          class="word-tile px-3 py-1.5 rounded-xl text-sm font-bold bg-white dark:bg-stone-900 border border-desert-400 dark:border-desert-600 text-desert-900 dark:text-desert-100 shadow-sm"
+        >${w}</button>
+      `).join('');
+    }
+
+    function moveSyntaxWord(id, from, index) {
+      if (state.locked[8]) return;
+      const row = syntaxState[id];
+      if (from === 'bank') {
+        const [word] = row.bank.splice(index, 1);
+        row.placed.push(word);
+      } else {
+        const [word] = row.placed.splice(index, 1);
+        row.bank.push(word);
+      }
+      renderSyntaxRow(id);
+    }
+
+    function handleSyntaxDrop(event, targetId, targetZone) {
+      event.preventDefault();
+      if (state.locked[8]) return;
+      try {
+        const data = JSON.parse(event.dataTransfer.getData('text/plain'));
+        if (data.id !== targetId) return;
+        if (data.from !== targetZone) {
+          moveSyntaxWord(targetId, data.from, data.index);
+        }
+      } catch (e) {}
+    }
+
+    function resetSyntaxRow(id) {
+      if (state.locked[8]) return;
+      const item = SYNTAX_SENTENCES.find(s => s.id === id);
+      syntaxState[id].bank = shuffleWords(item.words);
+      syntaxState[id].placed = [];
+      renderSyntaxRow(id);
+    }
+
+    function checkActivity8() {
+      if (state.locked[8]) return;
+      let earned = 0;
+      const details = [];
+      SYNTAX_SENTENCES.forEach(item => {
+        const dropEl = document.getElementById(`syntax-drop-${item.id}`);
+        const fb = document.getElementById(`syntax-fb-${item.id}`);
+        const clearBtn = document.getElementById(`syntax-clear-${item.id}`);
+        if (clearBtn) clearBtn.disabled = true;
+
+        const userStr = syntaxState[item.id].placed.join(' ');
+        const targetStr = item.words.join(' ');
+        const isCorrect = userStr === targetStr;
+
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          earned++;
+          dropEl.classList.add('answer-correct');
+          fb.textContent = `✓ Perfect! "${targetStr}"`;
+          fb.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
+        } else {
+          dropEl.classList.add('answer-incorrect');
+          fb.textContent = `✗ Correct Order: "${targetStr}"`;
+          fb.className = 'text-xs font-bold text-red-600 dark:text-red-400';
+        }
+        details.push(isCorrect);
+      });
+      state.scores[8].details = details;
+      lockActivity(8, earned, 10);
+      renderSyntaxRowsLocked();
+      showToast(`Activity 8 checked! You scored ${earned}/10.`);
+    }
+
+    function renderSyntaxRowsLocked() {
+      SYNTAX_SENTENCES.forEach(item => renderSyntaxRow(item.id));
+    }
+
+    /* =========================================================================
+       11. ACTIVITY 9: MORPHOLOGY (GRADE 2 PREFIXES & SUFFIXES - 8 SENTENCES)
+       ========================================================================= */
+    const MORPHOLOGY_ITEMS = [
+      { num: 1, before: 'Walking in the hot desert without water is', after: '.', hint: '(not safe)', answer: 'unsafe' },
+      { num: 2, before: 'The desert flowers look bright and', after: 'after rain.', hint: '(full of color)', answer: 'colorful' },
+      { num: 3, before: 'A dry desert is a', after: 'place with almost no rivers.', hint: '(without water)', answer: 'waterless' },
+      { num: 4, before: 'Be', after: 'not to touch the sharp spines on a cactus!', hint: '(full of care)', answer: 'careful' },
+      { num: 5, before: 'During the sunny day, the desert sky is blue and', after: '.', hint: '(without clouds)', answer: 'cloudless' },
+      { num: 6, before: 'The wind blew the sand away and left the rocks', after: '.', hint: '(not covered)', answer: 'uncovered' },
+      { num: 7, before: 'A camel’s wide feet are very', after: 'for walking on soft sand.', hint: '(full of help)', answer: 'helpful' },
+      { num: 8, before: 'Many parts of the sandy desert are completely', after: '.', hint: '(without trees)', answer: 'treeless' }
+    ];
+
+    function initMorphology() {
+      const container = document.getElementById('morphology-container');
+      container.innerHTML = MORPHOLOGY_ITEMS.map(item => `
+        <div class="theme-subcard rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-medium leading-relaxed">
+            <span class="font-extrabold text-desert-700 dark:text-desert-300">${item.num}.</span>
+            <span>${item.before}</span>
+            <input
+              type="text"
+              id="morph-input-${item.num}"
+              placeholder="word..."
+              class="shiny-blue-box w-36 sm:w-44 px-3 py-1.5 text-center font-bold bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100"
+            />
+            <span>${item.after}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-desert-200 dark:bg-desert-800 text-desert-800 dark:text-desert-200">${item.hint}</span>
+          </div>
+          <p id="morph-fb-${item.num}" class="text-xs font-bold hidden pl-5"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkActivity9() {
+      if (state.locked[9]) return;
+      let earned = 0;
+      const details = [];
+      MORPHOLOGY_ITEMS.forEach(item => {
+        const input = document.getElementById(`morph-input-${item.num}`);
+        const fb = document.getElementById(`morph-fb-${item.num}`);
+        const val = input.value.trim().toLowerCase();
+        const isCorrect = val === item.answer;
+        input.disabled = true;
+        fb.classList.remove('hidden');
+
+        if (isCorrect) {
+          earned++;
+          input.classList.add('answer-correct');
+          fb.textContent = `✓ Correct! "${item.answer}"`;
+          fb.className = 'text-xs font-bold pl-5 text-emerald-600 dark:text-emerald-400';
+        } else {
+          input.classList.add('answer-incorrect');
+          fb.textContent = `✗ Correct Word: "${item.answer}"`;
+          fb.className = 'text-xs font-bold pl-5 text-red-600 dark:text-red-400';
+        }
+        details.push(isCorrect);
+      });
+      state.scores[9].details = details;
+      lockActivity(9, earned, 8);
+      showToast(`Activity 9 checked! You scored ${earned}/8.`);
+    }
+
+    /* =========================================================================
+       12. SUBMIT WORKSHEET, RESULTS DASHBOARD, CHARTS & 8 RECOMMENDATIONS
+       ========================================================================= */
+    const ACTIVITY_META = [
+      { id: 1, name: 'Activity 1: Video Discussion', domain: 'Writing', color: '#f59e0b' },
+      { id: 2, name: 'Activity 2: Comic', domain: 'Writing', color: '#ea580c' },
+      { id: 3, name: 'Activity 3: Conversation', domain: 'Communication', color: '#0284c7' },
+      { id: 4, name: 'Activity 4: Vocabulary', domain: 'Speaking', color: '#10b981' },
+      { id: 5, name: 'Activity 5: Dictation', domain: 'Listening', color: '#8b5cf6' },
+      { id: 6, name: 'Activity 6: Brain Break Puzzle', domain: 'Visual Logic', color: '#ec4899' },
+      { id: 7, name: 'Activity 7: Reading Comprehension', domain: 'Reading', color: '#14b8a6' },
+      { id: 8, name: 'Activity 8: Syntax', domain: 'Grammar', color: '#3b82f6' },
+      { id: 9, name: 'Activity 9: Morphology', domain: 'Word Structure', color: '#eab308' }
+    ];
+
+    function submitWorksheet() {
+      const studentName = document.getElementById('student-name').value.trim() || 'Student Explorer';
+      const studentDate = document.getElementById('student-date').value || new Date().toISOString().slice(0, 10);
+
+      document.getElementById('res-student-name').textContent = studentName;
+      document.getElementById('res-student-date').textContent = studentDate;
+
+      let totalEarned = 0;
+      let totalMax = 0;
+      for (let i = 1; i <= 9; i++) {
+        totalEarned += state.scores[i].earned;
+        totalMax += state.scores[i].max;
+      }
+
+      const overallPct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+      document.getElementById('res-overall-percent').textContent = `${overallPct}%`;
+      document.getElementById('res-overall-points').textContent = `(${totalEarned} / ${totalMax} pts)`;
+
+      // Teacher Feedback Banner
+      let feedbackMsg = '';
+      if (overallPct >= 90) {
+        feedbackMsg = `Outstanding work, ${studentName}! You mastered Mr. Rocha’s Deserts unit with extraordinary accuracy across reading, writing, listening, and grammar.`;
+      } else if (overallPct >= 75) {
+        feedbackMsg = `Great job, ${studentName}! You have a strong understanding of desert ecosystems and English skills. Review the recommendations below to reach 100%!`;
+      } else if (overallPct >= 50) {
+        feedbackMsg = `Good effort, ${studentName}! You completed key sections of the Deserts worksheet. Use Mr. Rocha’s 8 recommendations below to strengthen your skills.`;
+      } else {
+        feedbackMsg = `Thank you for starting the worksheet, ${studentName}! Remember to click "Check Answers" inside each activity so your points are counted, and follow the 8 study steps below.`;
+      }
+      document.getElementById('res-teacher-feedback').textContent = feedbackMsg;
+
+      // Render Activity Bars & Table
+      renderResultsBreakdown();
+
+      // Render Donut & Skill Domain Charts
+      renderCharts(overallPct);
+
+      // Generate 8 Specific Recommendations based on user answers & scores
+      renderEightRecommendations(studentName, overallPct);
+
+      // Navigate to Results Section and scroll to top
+      goToSection('results');
+    }
+
+    function renderResultsBreakdown() {
+      const barsContainer = document.getElementById('activity-bars-container');
+      const tableBody = document.getElementById('results-table-body');
+
+      barsContainer.innerHTML = '';
+      tableBody.innerHTML = '';
+
+      ACTIVITY_META.forEach(meta => {
+        const sc = state.scores[meta.id];
+        const isChecked = state.locked[meta.id];
+        const pct = sc.max > 0 ? Math.round((sc.earned / sc.max) * 100) : 0;
+
+        barsContainer.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>${meta.name}</span>
+              <span>${isChecked ? `${sc.earned}/${sc.max} (${pct}%)` : 'Not Checked (0%)'}</span>
+            </div>
+            <div class="w-full h-3 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-700" style="width: ${pct}%; background-color: ${meta.color};"></div>
+            </div>
+          </div>
+        `;
+
+        const statusBadge = isChecked
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">Checked</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200">Unchecked</span>`;
+
+        tableBody.innerHTML += `
+          <tr>
+            <td class="py-2.5 px-3 font-bold">${meta.name}</td>
+            <td class="py-2.5 px-3">${statusBadge}</td>
+            <td class="py-2.5 px-3 font-mono font-bold">${sc.earned} / ${sc.max}</td>
+            <td class="py-2.5 px-3 font-extrabold" style="color: ${meta.color};">${pct}%</td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderCharts(overallPct = 0) {
+      const isDark = document.documentElement.classList.contains('dark');
+
+      // 1. Overall Donut Chart
+      const donutCanvas = document.getElementById('overall-donut-canvas');
+      if (donutCanvas) {
+        const ctx = donutCanvas.getContext('2d');
+        const cx = 65, cy = 65, r = 50;
+        ctx.clearRect(0, 0, 130, 130);
+
+        // Background track
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 14;
+        ctx.stroke();
+
+        // Foreground progress arc
+        const startAngle = -Math.PI / 2;
+        const endAngle = startAngle + (Math.PI * 2 * (overallPct / 100));
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, startAngle, endAngle);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 14;
+        ctx.stroke();
+
+        // Center text
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 22px Lexend, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${overallPct}%`, cx, cy);
+      }
+
+      // 2. Colorful Skill Domain Vertical Bar Chart
+      const skillCanvas = document.getElementById('skills-chart-canvas');
+      if (skillCanvas) {
+        const ctx = skillCanvas.getContext('2d');
+        const W = skillCanvas.width;
+        const H = skillCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const domains = [
+          {
+            label: 'Writing',
+            pct: Math.round(((state.scores[1].earned + state.scores[2].earned) / 6) * 100),
+            color: '#f59e0b'
+          },
+          {
+            label: 'Dialogue',
+            pct: Math.round((state.scores[3].earned / 8) * 100),
+            color: '#0284c7'
+          },
+          {
+            label: 'Speaking',
+            pct: Math.round((state.scores[4].earned / 8) * 100),
+            color: '#10b981'
+          },
+          {
+            label: 'Listening',
+            pct: Math.round((state.scores[5].earned / 8) * 100),
+            color: '#8b5cf6'
+          },
+          {
+            label: 'Reading',
+            pct: Math.round((state.scores[7].earned / 4) * 100),
+            color: '#14b8a6'
+          },
+          {
+            label: 'Grammar',
+            pct: Math.round(((state.scores[8].earned + state.scores[9].earned) / 18) * 100),
+            color: '#ec4899'
+          }
+        ];
+
+        const padLeft = 36, padBottom = 36, padTop = 24, padRight = 16;
+        const chartW = W - padLeft - padRight;
+        const chartH = H - padTop - padBottom;
+
+        // Horizontal gridlines
+        ctx.strokeStyle = isDark ? '#44403c' : '#e5e7eb';
+        ctx.lineWidth = 1;
+        ctx.font = '600 10px Lexend, sans-serif';
+        ctx.fillStyle = isDark ? '#d6d3d1' : '#57534e';
+        ctx.textAlign = 'right';
+
+        [0, 25, 50, 75, 100].forEach(val => {
+          const y = padTop + chartH - (val / 100) * chartH;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(W - padRight, y);
+          ctx.stroke();
+          ctx.fillText(`${val}%`, padLeft - 6, y + 3);
+        });
+
+        // Draw bars
+        const barSlot = chartW / domains.length;
+        const barW = Math.min(34, barSlot * 0.62);
+
+        domains.forEach((d, idx) => {
+          const x = padLeft + idx * barSlot + (barSlot - barW) / 2;
+          const barH = Math.max(4, (d.pct / 100) * chartH);
+          const y = padTop + chartH - barH;
+
+          // Rounded top bar
+          ctx.fillStyle = d.color;
+          ctx.beginPath();
+          ctx.roundRect(x, y, barW, barH, [6, 6, 0, 0]);
+          ctx.fill();
+
+          // Value above bar
+          ctx.fillStyle = isDark ? '#f5f5f4' : '#1c1917';
+          ctx.textAlign = 'center';
+          ctx.font = '700 11px Lexend, sans-serif';
+          ctx.fillText(`${d.pct}%`, x + barW / 2, y - 6);
+
+          // Label below bar
+          ctx.fillStyle = isDark ? '#d6d3d1' : '#44403c';
+          ctx.font = '600 10px Lexend, sans-serif';
+          ctx.fillText(d.label, x + barW / 2, H - 14);
+        });
+      }
+    }
+
+    function renderEightRecommendations(studentName, overallPct) {
+      const s1 = state.scores[1], s2 = state.scores[2], s3 = state.scores[3],
+            s4 = state.scores[4], s5 = state.scores[5], s6 = state.scores[6],
+            s7 = state.scores[7], s8 = state.scores[8], s9 = state.scores[9];
+
+      const uncheckedActs = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(id => !state.locked[id]);
+
+      const recs = [
+        // 1. Completion & Self-Checking Habit
+        uncheckedActs.length > 0
+          ? `1. Complete & Check Remaining Activities: You still have ${uncheckedActs.length} unchecked activit${uncheckedActs.length === 1 ? 'y' : 'ies'} (Activity ${uncheckedActs.join(', ')}). Go back and click "Check Answers" on each one so all points count toward your grade.`
+          : `1. Full Worksheet Completion: Fantastic discipline, ${studentName}! You checked and locked all 9 activities—keep maintaining this thorough study habit in future units.`,
+
+        // 2. Writing (Activities 1 & 2)
+        (s1.earned + s2.earned) < 6
+          ? `2. Sentence Writing Practice (Activities 1 & 2): You scored ${s1.earned + s2.earned}/6 on your Video and Comic sentences. Practice writing complete 4–6 word sentences starting with a capital letter and ending with a period.`
+          : `2. Descriptive Sentence Writing (Activities 1 & 2): You earned 6/6 on your Video and Comic sentences! Next, challenge yourself to add desert adjectives like "dry," "sandy," and "sunny."`,
+
+        // 3. CEFR A2 Conversation (Activity 3)
+        s3.earned < 8
+          ? `3. Dialogue Context Clues (Activity 3): You matched ${s3.earned}/8 lines in Student A & B's conversation. Focus on question words ("Which desert...", "How do cacti...") to match each answer accurately.`
+          : `3. Conversational Fluency (Activity 3): Perfect 8/8 on the CEFR A2 desert dialogue! Try reading both Student A and Student B parts aloud with a classmate to build speaking confidence.`,
+
+        // 4. Vocabulary Listen & Repeat (Activity 4)
+        s4.earned < 8
+          ? `4. Oral Pronunciation Practice (Activity 4): You checked off ${s4.earned}/8 vocabulary words. Use the "Slow" audio button on words like "oasis" and "scorpion" and repeat each word three times aloud.`
+          : `4. Desert Vocabulary Mastery (Activity 4): You practiced all 8 core desert words! Use flashcards to quiz yourself on their definitions without looking at the chart.`,
+
+        // 5. Dictation & Spelling (Activity 5)
+        s5.earned < 8
+          ? `5. Listening & Spelling Accuracy (Activity 5): You scored ${s5.earned}/8 in Dictation. Replay Audio 1–8 carefully, listening for plural "-s" endings ("Deserts", "Lizards") and exact spelling of "cactus" and "fantastic".`
+          : `5. Sharp Listening & Spelling (Activity 5): Flawless 8/8 in Dictation! Your ear for English sentence rhythm and spelling is top-notch.`,
+
+        // 6. Visual-Spatial Brain Break (Activity 6)
+        s6.earned < 24
+          ? `6. Visual Pattern Recognition (Activity 6): You placed ${s6.earned}/24 puzzle pieces correctly. Start by matching the 4 corner pieces and top sky edge of Image4 first to solve puzzles faster.`
+          : `6. Spatial Problem Solving (Activity 6): You solved all 24/24 squares of the Image4 puzzle in ${formatTimer(puzzleSeconds)}! Great visual focus and perseverance.`,
+
+        // 7. Reading Comprehension (Activity 7)
+        s7.earned < 4
+          ? `7. Close Reading Strategies (Activity 7): You scored ${s7.earned}/4 on Reading Comprehension. Underline key facts in the "Deserts" passage (like what cacti store and how night temperatures drop) before choosing an option.`
+          : `7. Reading Comprehension Excellence (Activity 7): You scored 4/4 on the "Deserts" reading passage! Try summarizing the passage in 2 sentences in your own words.`,
+
+        // 8. Syntax & Morphology (Activities 8 & 9)
+        (s8.earned + s9.earned) < 18
+          ? `8. Word Order & Affixes (Activities 8 & 9): You scored ${s8.earned}/10 in Syntax and ${s9.earned}/8 in Morphology. Remember English Subject-Verb-Object order and review how "un-" (not), "-ful" (full of), and "-less" (without) change base words.`
+          : `8. Grammar & Word-Building Star (Activities 8 & 9): Amazing 18/18 combined score in Syntax and Morphology! You understand both sentence structure and how prefixes/suffixes build new desert vocabulary.`
+      ];
+
+      const listEl = document.getElementById('recommendations-list');
+      listEl.innerHTML = recs.map(rec => `
+        <div class="p-3.5 rounded-xl bg-white dark:bg-stone-900 border border-sky-200 dark:border-sky-800 text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 shadow-sm">
+          ${rec}
+        </div>
+      `).join('');
+    }
+
+    function printResults() {
+      // Ensure Results section is visible and scroll to the very top before printing
+      if (state.currentSection !== 'results') {
+        submitWorksheet();
+      }
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    /* =========================================================================
+       13. INITIALIZE ALL SECTIONS ON WINDOW LOAD
+       ========================================================================= */
+    window.onload = function () {
+      // Default date input to today's date while still allowing calendar dropdown selection
+      const dateInput = document.getElementById('student-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      renderNavPills();
+      updateProgressBar();
+      initConversation();
+      initVocabulary();
+      initDictation();
+      initPuzzle(false);
+      initReading();
+      initSyntax();
+      initMorphology();
+    };
+  </script>
+</body>
+</html>
